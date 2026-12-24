@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ee">
+<meta name="robots" content="noindex,nofollow">
+<title>Дари — цветы в Шахтах · Демо каталога</title>
+<meta name="description" content="Концепция каталога для «Дари» в Шахтах. Выберите композицию и подготовьте сообщение флористу.">
+<meta property="og:title" content="Дари · Цветы в Шахтах">
+<meta property="og:description" content="Интерактивный макет каталога с выбором цветов, открыткой и заказом в WhatsApp.">
+<meta property="og:image" content="https://fendqvvv.github.io/my-first-website/dari/collection.png">
+<link rel="preload" href="collection.png" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#37191c;--wine:#781b32;--milk:#faf6ee;--line:#dfd3c7;--pad:clamp(20px,5vw,110px);--serif:'Cormorant Garamond','Times New Roman',serif;--ease:cubic-bezier(.2,.72,.24,1);scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--milk);color:var(--ink);font:500 15px/1.55 Manrope,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0}
+a,button{transition:background .3s,color .3s,transform .3s var(--ease)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid #b65932;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo,.priceText{font:500 1em/1 var(--serif);letter-spacing:-.043em}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.logo,.bag,nav,.controls,.pill,.round,.stepper,.end{display:flex;align-items:center}
+header,.row,.end{justify-content:space-between}
+header{height:78px;background:var(--milk);position:sticky;top:0;z-index:5;padding:0 var(--pad);border-bottom:1px solid var(--line);font-size:14px}
+.logo{font-size:39px;font-weight:600;letter-spacing:-.055em;gap:9px;color:var(--wine)}
+.logo svg{width:32px;height:36px;stroke-width:1.7;animation:open 1.5s var(--ease)}
+nav{gap:3vw}
+nav a:hover,.textlink:hover{color:var(--wine);text-decoration:underline;text-underline-offset:6px}
+.bag{gap:9px;min-height:44px}
+#count{min-width:24px;padding:0 6px;border-radius:20px;line-height:24px;background:var(--wine);color:white;font-size:12px}
+.hero{isolation:isolate;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:clamp(580px,78svh,840px);border-bottom:1px solid var(--line)}
+.intro{align-self:center;padding:64px 2vw 64px calc(var(--pad) + 2vw);color:var(--wine)}
+.label{font-size:11px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.label:before{content:'';width:30px;height:1px;background:currentColor}
+.intro>*{animation:rise .95s var(--ease) backwards}
+h1{font-size:clamp(104px,11.8vw,202px);line-height:.77;letter-spacing:-.068em;margin:4vh 0 5vh;animation-delay:.08s!important}
+h1 i{display:block;margin-left:.4em;font-weight:500;line-height:.96}
+.intro p{font-size:clamp(16px,1.25vw,21px);line-height:1.52;max-width:23em;animation-delay:.16s}
+.pill{display:inline-flex;gap:32px;justify-content:center;min-height:55px;padding:15px 26px;background:var(--wine);color:white;border-radius:50px;font-weight:600;font-size:14px}
+.intro .pill{margin-top:30px;animation-delay:.24s}
+.pill svg{transition:transform .35s var(--ease)}
+.pill:hover{background:#511023}
+.pill:hover svg{transform:translateX(4px)}
+.gallery{position:relative;overflow:hidden;background:#4d0f18;isolation:isolate;touch-action:pan-y pinch-zoom}
+.photo{position:relative;overflow:hidden;isolation:isolate;background:#dfcbb9;display:block}
+.photo:before,.slide:before{content:'';position:absolute;inset:0;background-image:url('collection.png');background-size:202% 202%;background-position:var(--x,0%) var(--y,0%);transition:transform .9s var(--ease)}
+.p1,.p3{--x:100%}.p2,.p3{--y:100%}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .85s;overflow:hidden}
+.slide.on{opacity:1}
+.slide:before{inset:auto;top:50%;left:50%;width:max(100cqw,100cqh);aspect-ratio:1;transform:translate(-50%,-50%) scale(1.09);transition:transform 9s ease-out}
+.slide.on:before{transform:translate(-50%,-50%) scale(1)}
+.slide{container-type:size}
+.gallery:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 62%,#1d020897);pointer-events:none}
+.controls{position:absolute;z-index:1;bottom:32px;left:6%;right:6%;color:white;gap:10px}
+#counter{font:italic 500 21px var(--serif);letter-spacing:.025em;white-space:nowrap}
+#caption{margin-right:auto;line-height:1.35;font-size:13px;border-bottom:1px solid #fff9}
+.round{border-radius:50%;width:46px;height:46px;flex:none;justify-content:center;background:var(--milk);color:var(--wine)}
+.controls .round{border:1px solid #fff9;background:transparent;color:white}
+.controls button:hover{background:var(--milk);color:var(--wine)}
+#prev svg{transform:rotate(180deg)}
+#catalog,#how{padding:clamp(68px,8vw,140px) var(--pad)}
+h2{font-size:clamp(48px,5.4vw,92px);color:var(--wine);line-height:1.03}
+#catalog .row{align-items:flex-end;gap:20px}
+.hint{font-size:13px;line-height:1.5;color:#735d55}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.1vw;margin:42px 0 22px}
+article{position:relative;min-width:0}
+.item{display:block;text-align:left;width:100%}
+.item .photo{aspect-ratio:1/1.12}
+.item .photo:before{inset:0 -6%}
+@media(hover:hover){.item:hover .photo:before{transform:scale(1.06)}}
+.name{display:block;font:600 clamp(24px,2.1vw,39px)/1.07 var(--serif);letter-spacing:-.04em;margin:18px 0 9px}
+.add{position:absolute;right:14px;top:14px;box-shadow:0 3px 20px #4112}
+.add:hover,.close:hover{background:var(--wine);color:white}
+#how{background:#efe8dd;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw}
+#how h2{margin-bottom:20px}
+details{border-top:1px solid #cbbbad}
+details:last-child{border-bottom:1px solid #cbbbad}
+summary{list-style:none;padding:22px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:24px Arial;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 24px 24px 0;max-width:55ch;animation:rise .35s var(--ease)}
+footer{padding:48px var(--pad) 30px;background:#491224;color:var(--milk)}
+footer .logo{color:inherit}
+footer .row{gap:24px;flex-wrap:wrap}
+footer .end{border-top:1px solid #ffffff42;margin-top:45px;padding-top:24px;font-size:12px;color:#ebd5d4;gap:20px}
+footer a:not(.logo){text-decoration:underline;text-underline-offset:5px}
+dialog{border:none;outline:none;background:var(--milk);color:var(--ink);margin:auto 0 auto auto;padding:0;width:min(480px,100%);height:100%;max-width:100%;max-height:100%;overscroll-behavior:contain}
+dialog[open]{animation:drawer .36s var(--ease)}
+dialog::backdrop{background:#1d0a11a6}
+body:has(dialog[open]){overflow:hidden}
+.top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:var(--milk);border-bottom:1px solid var(--line)}
+.top h2{font-size:36px}
+.close{border:1px solid var(--line)}
+.close svg{transform:rotate(45deg)}
+.inner{padding:24px 24px calc(32px + env(safe-area-inset-bottom))}
+#detail .photo{aspect-ratio:1}
+.inner h3{margin:22px 0 12px;font-size:37px}
+.inner .pill{width:100%;margin:20px 0 12px;gap:14px}
+.line{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.line:first-child{padding-top:0}
+.line .photo{width:22%;aspect-ratio:1;flex:none}
+.line>div{flex:1}
+.line strong{font-size:14px;display:block}
+.line .row{margin-top:9px;font-size:14px;flex-wrap:wrap;gap:4px}
+.stepper{border:1px solid #c5b6aa;border-radius:40px}
+.stepper button{width:40px;height:38px;font-size:18px}
+.stepper span{min-width:20px;text-align:center}
+fieldset{margin:22px 0 16px;padding:0;border:0;display:flex;gap:20px;flex-wrap:wrap}
+label,legend{font-size:14px;font-weight:600}
+legend{margin-bottom:12px}
+input[type=radio]{accent-color:var(--wine)}
+textarea,input[type=date]{display:block;background:transparent;padding:12px;border:1px solid #b8a799;min-height:48px;border-radius:6px;width:100%;min-width:0;appearance:none;margin:7px 0 16px;font-size:16px;resize:vertical}
+.total{border-top:1px solid var(--line);margin:18px 0 6px;padding-top:15px;font-weight:700}
+#empty{text-align:center;padding:90px 20px}
+#empty svg{margin:auto;width:42px;height:42px;stroke-width:1}
+[hidden]{display:none!important}
+@keyframes rise{from{transform:translateY(17px);opacity:0}}
+@keyframes open{from{transform:rotate(-60deg) scale(.5);opacity:0}}
+@keyframes drawer{from{transform:translateX(100%)}}
+@media(max-width:850px){
+nav{display:none}header{height:65px}.logo{font-size:34px}.logo svg{width:29px}
+.hero{display:block;min-height:0;background:#420c1c}
+.gallery{position:absolute;inset:0}
+.gallery:after{background:linear-gradient(90deg,#28050d5c,transparent 90%),linear-gradient(transparent 3%,#21040d85 56%,#1d0208c9)}
+.intro{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:var(--milk);min-height:clamp(545px,79svh,760px);padding:56px var(--pad) 108px;pointer-events:none}
+h1{font-size:clamp(92px,23vw,144px);margin:30px 0}
+.intro p{max-width:19em;font-size:16px;text-shadow:0 1px 5px #22050a}
+.intro .pill{pointer-events:auto;background:var(--milk);color:var(--wine);margin-top:26px}
+.controls{bottom:20px;left:var(--pad);right:var(--pad);gap:8px}
+.controls .round{width:44px;height:44px}
+#catalog .row,footer .row,footer .end{align-items:flex-start;flex-direction:column;gap:14px}
+#how{grid-template-columns:1fr;gap:24px}
+.grid{margin-top:30px}
+}
+@media(max-width:670px){
+.grid{grid-template-columns:1fr;gap:34px}.item .photo{aspect-ratio:1}.item .photo:before{inset:0}
+.name{font-size:30px;margin:14px 0 6px}#caption{font-size:12px;max-width:40vw}#counter{font-size:18px}
+.label{font-size:10px}.inner{padding-inline:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head><body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="flower" viewBox="-25 -25 50 50"><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(0)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(40)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(80)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(120)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(160)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(200)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(240)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(280)"/><ellipse cx="0" cy="-11" rx="5.6" ry="12.4" transform="rotate(320)"/></symbol>
+<symbol id="basket" viewBox="0 0 24 24"><path d="M4.5 7.5h15L21 21H3L4.5 7.5ZM8 10V6a4 4 0 1 1 8 0v4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol></defs></svg>
+<header><a href="#home" class="logo" aria-label="Дари — в начало"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flower"/></svg>Дари</a><nav aria-label="Навигация"><a href="#catalog">Каталог</a><a href="#how">Как заказать</a><a href="#contacts">Контакты</a></nav>
+<button id="bag" class="bag" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#basket"/></svg> Корзина <span id="count" aria-live="polite">0</span></button></header>
+<main>
+<section class="hero" aria-label="Цветы в Шахтах">
+<div class="intro"><div class="label">Шахты · демо каталога</div>
+<h1>Дари <i>цветы</i></h1>
+<p>Букеты и композиции с доставкой<br>по Шахтам и самовывозом.</p>
+<a class="pill" href="#catalog">Выбрать букет <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+<div class="gallery" aria-label="Коллекция" role="group">
+<div class="slide on"></div><div class="slide p1"></div><div class="slide p2"></div><div class="slide p3"></div>
+<div class="controls"><div id="counter" aria-live="polite">01 / 04</div><button id="caption" hidden></button><span id="spacer" style="margin-right:auto"></span>
+<button id="prev" class="round" aria-label="Назад"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button id="next" class="round" aria-label="Вперёд"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
+</div></section>
+<section id="catalog"><div class="row"><h2>Коллекция</h2><p class="hint">Демонстрационные фото. Цены и наличие уточнит флорист.</p></div>
+<div class="grid" id="items"></div>
+<noscript>Включите JavaScript для работы корзины или напишите флористу по ссылке в контактах.</noscript>
+</section>
+<section id="how">
+<div><h2>Как заказать</h2><p>Шахты, посёлок Нежданная, ул. Дачная</p></div>
+<div><details open><summary>Как выбрать композицию?</summary><p>Нажмите на фото, чтобы открыть описание, или на плюс, чтобы сразу добавить цветы в корзину.</p></details>
+<details><summary>Можно добавить открытку?</summary><p>Оставьте пожелание в корзине. Оно попадёт в сообщение флористу вместе с выбранными цветами.</p></details>
+<details><summary>Как договориться о доставке?</summary><p>Выберите доставку или самовывоз и укажите желаемую дату. В WhatsApp откроется черновик. Проверьте его и отправьте сами. Время, адрес и итоговую стоимость согласуйте с флористом в переписке.</p></details></div>
+</section>
+</main>
+<footer id="contacts"><div class="row"><a href="#home" class="logo" aria-label="Дари — в начало"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flower"/></svg>Дари</a><a href="https://yandex.ru/maps/org/121940242323/" target="_blank" rel="noopener noreferrer">На карте Шахт ↗</a><a href="tel:+79614365491">+7 (961) 436-54-91</a><a href="https://wa.me/79281613605" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a></div>
+<div class="end"><span>Концепт для «Дари» · Демонстрационный каталог</span><a href="#home">Наверх ↑</a></div></footer>
+<dialog id="detail" aria-label="О композиции"><div class="top"><h2>Композиция</h2><button class="round close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></button></div><div class="inner" id="info"></div></dialog>
+<dialog id="cart" aria-label="Корзина"><div class="top"><h2>Корзина</h2><button class="round close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg></button></div><div class="inner">
+<div id="empty"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#basket"/></svg><h3>Здесь пока пусто</h3><button class="pill" id="shop">К коллекции</button></div>
+<form id="checkout" hidden>
+<div id="lines"></div>
+<fieldset><legend>Как заберёте цветы?</legend><label><input type="radio" name="mode" value="Доставка по Шахтам" checked> Доставка</label><label><input type="radio" name="mode" value="Самовывоз"> Самовывоз</label></fieldset>
+<label>Желаемая дата<input type="date" id="day" required></label>
+<label>Текст для открытки <span class="hint">· по желанию</span><textarea rows="2" id="card" maxlength="160" placeholder="Например, «Маме с любовью»"></textarea></label>
+<div class="row total"><span>За цветы</span><span id="sum" aria-live="polite"></span></div>
+<p class="hint" id="shipping"></p>
+<button class="pill" type="submit">Открыть WhatsApp <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+<p class="hint">Демо. Откроется чат магазина с черновиком. Сообщение не отправится автоматически.</p>
+</form></div></dialog><script>
+'use strict';
+const products = [
+ {title:'Гранатовая симфония',price:2970,text:'Глубокие винные оттенки и мягкий розовый акцент. Композиция в коробке для тех, кто любит выразительные сочетания.'},
+ {title:'Корзина кустовых роз',price:5500,text:'Мелкие бутоны в оттенках от сливочного до нежно-розового. Воздушный букет в плетёной корзине.'},
+ {title:'Корзина красных роз',price:10000,text:'Плотная шапка алых роз в обрамлении тёмной зелени. Классическая композиция для особого дня.'}
+];
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('ru-RU')+' ₽';
+const plus='<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#plus"/></svg>';
+const photo=i=>'<span class="photo p'+(i+1)+'" role="img" aria-label="'+products[i].title+'"></span>';
+const cart=$('cart'),detail=$('detail'),day=$('day'),form=$('checkout');
+const today=()=>new Date(Date.now()+10800000).toISOString().slice(0,10);
+let quantities=[0,0,0];
+try{
+ const saved=JSON.parse(localStorage.getItem('dari-demo-1'));
+ if(Array.isArray(saved)&&saved.length===products.length&&saved.every(q=>Number.isInteger(q)&&q>=0&&q<=99)) quantities=saved;
+}catch{}
+function total(){return products.reduce((s,p,i)=>s+p.price*quantities[i],0)}
+function orderText(mode,date,card){
+ const parts=['Здравствуйте! Подскажите, пожалуйста, есть ли в наличии цветы на '+date.split('-').reverse().join('.')+'?',mode];
+ products.forEach((p,i)=>{if(quantities[i])parts.push('• '+p.title+' × '+quantities[i]+' — '+money(p.price*quantities[i]))});
+ parts.push('По демо-каталогу за цветы — '+money(total())+'.');
+ if(card.trim())parts.push('Текст для открытки: '+card.trim());
+ parts.push('Уточните, пожалуйста, состав и итоговую стоимость.');
+ return parts.join('\n');
+}
+function orderUrl(mode,date,card){return 'https://wa.me/79281613605?text='+encodeURIComponent(orderText(mode,date,card))}
+function shipping(){
+ $('shipping').textContent=form.elements.mode.value==='Самовывоз'?'Самовывоз с ул. Дачной. Время уточните у флориста.':'Стоимость доставки уточнит флорист в чате.';
+}
+function draw(){
+ const count=quantities.reduce((a,b)=>a+b,0);
+ $('count').textContent=count;
+ $('empty').hidden=count>0;
+ form.hidden=!count;
+ $('sum').textContent=money(total());
+ $('lines').innerHTML=products.map((p,i)=>!quantities[i]?'':'<div class="line">'+photo(i)+'<div><strong>'+p.title+'</strong><div class="row"><div class="stepper"><button type="button" data-dec="'+i+'" aria-label="Убрать одну позицию — '+p.title+'">−</button><span>'+quantities[i]+'</span><button type="button" data-inc="'+i+'" aria-label="Добавить ещё — '+p.title+'" '+(quantities[i]>=99?'disabled':'')+'>+</button></div><b>'+money(p.price*quantities[i])+'</b></div></div></div>').join('');
+ shipping();
+}
+function showCart(){
+ day.min=today();
+ if(!day.value||day.value<day.min)day.value=day.min;
+ if(!cart.open)cart.showModal();
+ cart.scrollTop=0;
+}
+function change(i,n){
+ quantities[i]=Math.max(0,Math.min(99,quantities[i]+n));
+ try{localStorage.setItem('dari-demo-1',JSON.stringify(quantities))}catch{}
+ draw();
+}
+function add(i){
+ if(detail.open)detail.close();
+ change(i,1);
+ showCart();
+}
+function showItem(i){
+ const p=products[i];
+ $('info').innerHTML=photo(i)+'<h3>'+p.title+'</h3><p>'+p.text+'</p><button class="pill" id="put">В корзину · '+money(p.price)+plus+'</button><p class="hint">Фото для примера. Точный состав, цену и наличие подтвердит флорист.</p>';
+ $('put').onclick=()=>add(i);
+ detail.showModal();
+ detail.scrollTop=0;
+}
+$('items').innerHTML=products.map((p,i)=>'<article><button class="item" data-item="'+i+'">'+photo(i)+'<span class="name">'+p.title+'</span>'+money(p.price)+'</button><button class="round add" data-add="'+i+'" aria-label="В корзину — '+p.title+'">'+plus+'</button></article>').join('');
+$('items').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.dataset.add!==undefined)add(+b.dataset.add);
+ else showItem(+b.dataset.item);
+};
+$('bag').onclick=showCart;
+$('lines').onclick=e=>{
+ const b=e.target.closest('button');
+ if(!b)return;
+ const key=b.dataset.inc!==undefined?'inc':'dec', i=+b.dataset[key];
+ change(i,key==='inc'?1:-1);
+ const next=$('lines').querySelector('[data-'+key+'="'+i+'"]:not(:disabled)')||$('lines').querySelector('button')||$('shop');
+ next.focus({preventScroll:true});
+};
+$('shop').onclick=()=>{cart.close();$('catalog').scrollIntoView()};
+document.querySelectorAll('dialog').forEach(d=>{
+ d.querySelector('.close').onclick=()=>d.close();
+ d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()};
+});
+form.onchange=shipping;
+form.onsubmit=e=>{
+ e.preventDefault();
+ day.min=today();
+ if(!total()||!form.reportValidity())return;
+ location.href=orderUrl(form.elements.mode.value,day.value,$('card').value);
+};
+let slide=0,start;
+const slides=document.querySelectorAll('.slide'),gallery=document.querySelector('.gallery');
+function turn(n){
+ slides[slide].classList.remove('on');
+ slide=(slide+n+slides.length)%slides.length;
+ slides[slide].classList.add('on');
+ $('counter').textContent='0'+(slide+1)+' / 04';
+ $('caption').hidden=!slide;
+ $('spacer').hidden=!!slide;
+ $('caption').textContent=slide?products[slide-1].title:'';
+}
+$('caption').onclick=()=>{if(slide)showItem(slide-1)};
+$('prev').onclick=()=>turn(-1);
+$('next').onclick=()=>turn(1);
+gallery.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
+gallery.addEventListener('touchend',e=>{
+ if(!start)return;
+ const t=e.changedTouches[0],x=t.clientX-start.clientX,y=t.clientY-start.clientY;
+ if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.5)turn(x<0?1:-1);
+ start=null;
+},{passive:true});
+draw();
+</script></body></html>
