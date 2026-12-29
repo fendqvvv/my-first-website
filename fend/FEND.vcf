@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:FEND
+N:FEND;;;;
+ORG:FEND
+TITLE:Веб-разработчик
+TEL;TYPE=CELL,VOICE:+79288996238
+URL:https://fendqvvv.github.io/my-first-website/fend/
+item1.URL:https://t.me/fendqvvv
+item1.X-ABLabel:Telegram
+item2.URL:https://wa.me/79288996238
+item2.X-ABLabel:WhatsApp
+END:VCARD
